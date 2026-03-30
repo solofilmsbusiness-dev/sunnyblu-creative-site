@@ -1,0 +1,38 @@
+Build passes with zero errors. Here's what was updated:
+
+### Changes Made
+
+**1. Hero.tsx — Video Background**
+- Added looping `<video>` element with `autoPlay`, `muted`, `loop`, `playsInline`
+- Supports both `.webm` and `.mp4` sources (`/reel.webm`, `/reel.mp4`)
+- Dark gradient overlays on top of video for text readability
+- Graceful fallback: gradient background renders if video fails to load
+- Smooth 2-second opacity fade-in when video is ready
+- Video renders at 40% opacity to keep the cinematic dark aesthetic
+
+**2. VimeoEmbed.tsx — New Reusable Component**
+- Lazy-loads via `IntersectionObserver` (200px threshold) for performance
+- 16:9 responsive container using padding-top technique
+- Shimmer loading animation with play icon placeholder
+- Smooth opacity transition when iframe loads
+- Supports `autoplay` mode for modal playback
+- Privacy-friendly (`dnt=1`)
+
+**3. Work.tsx — Vimeo Portfolio Integration**
+- Each project card now has an embedded Vimeo video as the background visual
+- Videos show at 30% opacity, increasing to 50% on hover
+- Added Play button alongside the existing arrow icon on each card
+- Clicking Play opens a **fullscreen modal** with the video player (autoplay)
+- Modal has backdrop blur, click-outside-to-close, and close button
+- All existing animations, filters, and geometric overlays preserved
+
+**4. Navigation.tsx — Reel Preview in Header**
+- Added "Reel" button with Play icon between logo and nav links
+- On hover: shows a 240px video preview dropdown with the commercial reel
+- Video plays on hover, pauses on mouse leave
+- Subtle gold-accented design with "2026 Commercial Reel" label
+- Separated from nav links with a vertical divider
+
+### To activate videos:
+- Drop your commercial reel files as `/public/reel.mp4` and `/public/reel.webm`
+- The Vimeo IDs are placeholders — replace them with your actual Vimeo video IDs in the `projects` array in `Work.tsx`
